@@ -9,10 +9,10 @@
 
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactPanel from '../components/ContactPanel.astro';
-import ComingSoonModal from '../components/ComingSoonModal.astro';
+import Button from '../components/Button.astro';
 import PageHeader from '../components/PageHeader.astro';
 import SectionHeader from '../components/SectionHeader.astro';
-import { profiles, site } from '../data/content';
+import { profiles } from '../data/content';
 
 const experience = [
 	{
@@ -102,17 +102,12 @@ const skills = [
 		<section class="photography-feature on-inverse" aria-labelledby="photography-title">
 			<div class="stack-md">
 				<p class="label">Photography</p>
-				<h2 id="photography-title" class="heading-lg">Coming soon.</h2>
+				<h2 id="photography-title" class="heading-lg">Photography.</h2>
 				<p class="body-md">
-					I’m putting together a gallery of landscapes and street work. It will be here when
-					it’s ready.
+					Landscapes and street work, shot slowly and edited less than you’d think.
 				</p>
 			</div>
-			<ComingSoonModal
-				label="Visit the photography page"
-				destination={site.photosUrl}
-				variant="feature"
-			/>
+			<Button href="/photos/" variant="solid">Visit the photography page</Button>
 		</section>
 
 		<section class="cv-section stack-lg" aria-labelledby="cv-title">

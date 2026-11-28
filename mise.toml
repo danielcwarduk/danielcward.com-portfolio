@@ -1,0 +1,13 @@
+[tools]
+astro = "latest"
+node = "latest"
+npm = "latest"
+pnpm = "latest"
+
+[tasks.photos]
+description = "Open the photography gallery editor"
+run = "scripts/.venv/bin/python scripts/edit_photos.py"
+
+[tasks.photos-thumbnails]
+description = "Generate gallery thumbnails for exported photographs"
+run = "scripts/.venv/bin/python scripts/generate_thumbnails.py"

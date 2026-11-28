@@ -1,0 +1,42 @@
+---
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/bricolage-grotesque/wght.css';
+import '@fontsource-variable/caveat/wght.css';
+import '../styles/site.css';
+import { photos, categoryGroups } from '../data/photos';
+const lede = 'Landscapes and street work, shot slowly and edited less than you’d think.';
+---
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Photography · Daniel C. Ward</title><meta name="description" content={lede}/><link rel="canonical" href={new URL('photos/', Astro.site)}/></head>
+<body><a class="skip" href="#index">Skip to photographs</a>
+<header>
+  <a class="brand" href="/">Daniel C. Ward</a>
+  <nav aria-label="Main">
+    {[
+      { label: 'About', path: '/about-me/' },
+      { label: 'Contact', path: '/contact/' }
+    ].map(({ label, path }) => (
+      <a href={new URL(path, 'https://danielcward.com')} aria-label={label + ' on danielcward.com'}>
+        <span>{label}</span>
+        <svg class="external-arrow" viewBox="1 1 14 14" aria-hidden="true">
+          <path d="M2 14 14 2 M3 2h11v11" />
+        </svg>
+      </a>
+    ))}
+  </nav>
+</header>
+<main><section class="intro"><h1>Photography</h1><p>{lede}</p></section>
+<section id="index" aria-label="Photograph index">
+<div class="gallery-toolbar">
+<div class="filter-groups" data-category-groups={JSON.stringify(categoryGroups)}>
+  <div class="filters main-filters" role="group" aria-label="Main category" hidden></div>
+  <div class="filters subject-filters" role="group" aria-label="Related tags" hidden></div>
+</div>
+<label class="gallery-search"><span class="search-label">Search</span><input id="gallery-search" type="search" placeholder="Title or description" autocomplete="off"/></label>
+</div>
+<div class="gallery">{[0,1,2].map(col=><div class="column">{photos.map((p,i)=>i%3===col && <a class="photo" href={'/photos/'+encodeURIComponent(p.id)+'.jpg'} aria-label={'View '+p.title} data-order={i} data-category1={JSON.stringify(p.category1)} data-category2={JSON.stringify(p.category2)} data-title={p.title} data-description={p.description}><img src={'/photos/thumbs/'+encodeURIComponent(p.id)+'.jpg'} data-full-src={'/photos/'+encodeURIComponent(p.id)+'.jpg'} width={p.width} height={p.height} alt={p.alt} loading={i<3?'eager':'lazy'} fetchpriority={i===0?'high':'auto'} decoding="async"/></a>)}</div>)}</div>
+<p id="empty" hidden={photos.length > 0}>No photographs in this category yet.</p></section></main>
+<footer><span>© {new Date().getFullYear()} Daniel C. Ward</span><div class="footer-links"><a href="https://danielcward.com/">danielcward.com</a><details class="accessibility-menu"><summary aria-label="Accessibility settings" title="Accessibility settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="7" r="1.4"/><path d="M7 10.5h10M12 10.5v5m0 0-3.5 5m3.5-5 3.5 5M12 11l-3 4m3-4 3 4"/></svg></summary><div class="accessibility-panel" role="group" aria-label="Accessibility options"><h2>Accessibility</h2><button type="button" data-setting="motion" aria-pressed="false">Reduce motion <span class="setting-state">Off</span></button><button type="button" data-setting="text" aria-pressed="false">Larger text <span class="setting-state">Off</span></button><button type="button" data-setting="contrast" aria-pressed="false">High contrast <span class="setting-state">Off</span></button><button class="reset-accessibility" type="button">Reset preferences</button></div></details></div></footer>
+<dialog aria-label="Photograph viewer"><div class="viewer"><button class="close" aria-label="Close photograph" hidden>×</button><button class="card" aria-pressed="false" autofocus><span class="faces"><span class="front"><img id="print" alt=""/><span class="caption"><span id="title"></span></span></span><span class="back" aria-hidden="true"><span class="note"></span></span></span></button></div></dialog>
+<script src="../gallery.ts"></script></body></html>
