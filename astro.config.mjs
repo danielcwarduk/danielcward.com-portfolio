@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import mermaid from 'astro-mermaid';
 
 // https://astro.build/config
 export default defineConfig({
@@ -13,6 +14,7 @@ export default defineConfig({
 	// host. Canonicals and the sitemap both normalise to match.
 	trailingSlash: 'always',
 	integrations: [
-		sitemap(),
+    sitemap(),
+		mermaid()
 	],
 });

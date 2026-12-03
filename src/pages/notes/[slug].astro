@@ -65,9 +65,15 @@ const iso = isoDate(note.data.date);
 				<span>{note.data.readingTime}</span>
 			</p>
 
-			<div class="prose body-md">
+			<div class="note-body prose body-md">
 				<Content />
 			</div>
 		</div>
 	</div>
 </BaseLayout>
+
+<style>
+	.note-body {
+		margin-block-start: var(--space-md);
+	}
+</style>
